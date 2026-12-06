@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "Student Management REST API",
+    "description": "Requests for testing the Student Management REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/"
+      }
+    },
+    {
+      "name": "GET all students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/students"
+      }
+    },
+    {
+      "name": "GET student by ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/students/1"
+      }
+    },
+    {
+      "name": "POST create student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Amit\",\n  \"course\": \"BSc IT\",\n  \"age\": 22\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "http://localhost:3000/api/students"
+      }
+    },
+    {
+      "name": "PUT update student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Vedant Kamble\",\n  \"course\": \"BSc IT\",\n  \"age\": 22\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "http://localhost:3000/api/students/1"
+      }
+    },
+    {
+      "name": "DELETE student",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/students/1"
+      }
+    },
+    {
+      "name": "GET missing student (expect 404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/students/999"
+      }
+    }
+  ]
+}
